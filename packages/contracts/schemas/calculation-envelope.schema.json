@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sol.local/schemas/calculation-envelope.schema.json",
+  "title": "CalculationEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile", "engine_version", "result", "warnings"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "profile": { "enum": ["western-tropical-v1", "pythagorean-fr-v1"] },
+    "engine_version": { "type": "string", "minLength": 1 },
+    "result": { "type": "object" },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}
