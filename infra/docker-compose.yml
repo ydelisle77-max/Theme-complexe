@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sol
+      POSTGRES_USER: sol
+      POSTGRES_PASSWORD: sol
+    ports: ["5432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+  calculation-engine:
+    build: ../services/calculation-engine
+    environment:
+      EPHEMERIS_PATH: /ephemeris
+    ports: ["8000:8000"]
+    volumes: ["../data/ephemeris:/ephemeris:ro"]
+volumes:
+  postgres_data:
